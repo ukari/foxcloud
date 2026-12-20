@@ -1,19 +1,18 @@
-import { defineConfig } from 'rolldown'
-import swc from 'unplugin-swc'
+import { defineConfig } from "rolldown";
+import swc from "unplugin-swc";
 
 export default defineConfig({
-  input: 'src/worker.ts',
+  input: "src/worker.ts",
   output: {
-    file: 'dist/worker.js',
+    file: "dist/worker.js",
     minify: true,
-    format: 'esm',
+    format: "esm",
     inlineDynamicImports: true,
   },
-  external: ['cloudflare:sockets'],
+  external: ["cloudflare:sockets"],
   plugins: [
     swc.rolldown({
-      // Remove the invalid tsconfig option
       minify: true,
     }),
   ],
-})
+});

@@ -1,0 +1,47 @@
+# FoxCloud — Wrangler configuration template.
+#
+# This is the source template used to generate wrangler.toml at deploy time
+# (see .github/workflows/deploy.yml). Placeholders are filled from vars:
+#   DOMAIN   required — custom domain for the Worker route
+#   REGION   optional — Smart Placement region (defaults to gcp:us-west2)
+#   UUID     required — one or more comma-separated user UUIDs
+#   PROXIES  required — upstream proxy server(s)
+#
+# Local development: copy to wrangler.toml (git-ignored) and replace the
+# placeholders with real values:  cp wrangler.template.toml wrangler.toml
+
+name = "foxcloud"
+main = "dist/worker.js"
+compatibility_date = "2024-09-23"
+
+workers_dev = false
+
+# Custom domain route (required).
+[[routes]]
+pattern = "${DOMAIN}"
+custom_domain = true
+
+# Smart Placement region (optional; deploy defaults to gcp:us-west2).
+[placement]
+region = "${REGION}"
+
+[build]
+command = "npm run build"
+
+# Runtime configuration injected at deploy time.
+[vars]
+# Generate secure UUIDs using:
+#   Linux/macOS:        cat /proc/sys/kernel/random/uuid
+#   Windows PowerShell: New-Guid
+#   Node.js:            node -e "console.log(require('crypto').randomUUID())"
+# For multiple users, use comma-separated UUIDs: "uuid1,uuid2".
+UUID = "${UUID}"
+
+# Upstream proxy server(s), format: https://user:pass@host:port
+# For multiple servers, separate with commas.
+PROXIES = "${PROXIES}"
+
+[observability]
+[observability.logs]
+enabled = true
+invocation_logs = true

@@ -3,11 +3,11 @@ name: Create Release
 on:
   push:
     tags:
-      - 'v*'
+      - "v*"
   workflow_dispatch:
     inputs:
       tag:
-        description: 'Tag to create release for (e.g., v1.0.0)'
+        description: "Tag to create release for (e.g., v1.0.0)"
         required: true
         type: string
 
@@ -19,18 +19,18 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
-        
+
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
-          
+          node-version: "24"
+
       - name: Install dependencies
         run: npm install
-        
+
       - name: Build project
         run: npm run build
-        
+
       - name: Check if dist exists
         run: |
           if [ ! -f ./dist/worker.js ]; then
@@ -38,7 +38,7 @@ jobs:
             ls -la ./dist/
             exit 1
           fi
-          
+
       - name: Set tag name
         id: tag
         run: |
@@ -47,7 +47,7 @@ jobs:
           else
             echo "tag_name=${GITHUB_REF#refs/tags/}" >> $GITHUB_OUTPUT
           fi
-          
+
       - name: Create Release
         id: create_release
         uses: softprops/action-gh-release@v2

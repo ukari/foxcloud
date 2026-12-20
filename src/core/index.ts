@@ -1,3 +1,2 @@
-// Core module entry point
-export * from './types'
-export * from './handler'
+export * from "./types";
+export * from "./handler";

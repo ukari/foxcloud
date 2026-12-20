@@ -1,26 +1,33 @@
-// Core types and interfaces
-
 export interface Env {
-  UUID: string
-  PROXY_IP: string
+  UUID: string;
+  PROXIES: string;
 }
+
+export interface Destination {
+  readonly address: string;
+  readonly port: number;
+  readonly addressType: number;
+}
+
+export interface DirectOutbound {
+  readonly protocol: "direct";
+}
+
+export interface HttpsConnectOutbound {
+  readonly protocol: "https-connect";
+  readonly server: string;
+  readonly port: number;
+  readonly proxyAuthorization?: string;
+}
+
+export type ProxyOutbound = HttpsConnectOutbound;
+export type Outbound = DirectOutbound | ProxyOutbound;
 
 export interface Header {
-  version: number
-  isUDP: boolean
-  address: string
-  port: number
-  rawData: ArrayBuffer
-}
-
-export interface ProtocolConfig {
-  TESTING_VERSION: number
-  RELEASE_VERSION: number
-  COMMAND_TCP: number
-  COMMAND_UDP: number
-  COMMAND_MUX: number
-  ADDRESS_TYPE_IPV4: number
-  ADDRESS_TYPE_DOMAIN: number
-  ADDRESS_TYPE_IPV6: number
-  RESPONSE_DATA: (v: number) => ArrayBuffer
+  version: number;
+  isUDP: boolean;
+  address: string;
+  addressType: number;
+  port: number;
+  rawData: ArrayBuffer;
 }

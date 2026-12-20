@@ -1,3 +1,5 @@
+import { generateSubscription } from "../services/subscription.ts";
+
 const indexPageText = `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -201,11 +203,11 @@ const indexPageText = `<!DOCTYPE html>
         flex-direction: column;
         text-align: center;
       }
-      
+
       h1 {
         font-size: 2rem;
       }
-      
+
       .container {
         width: 95%;
         padding: 1rem;
@@ -230,30 +232,30 @@ const indexPageText = `<!DOCTYPE html>
     <div class="card">
       <h2>System Status</h2>
       <p>If you see this page, the FoxCloud proxy server is successfully installed and working. Further configuration is required.</p>
-      
+
       <div class="features">
         <div class="feature-card">
           <div class="feature-icon">⚡</div>
           <h3>Lightning Fast</h3>
           <p>Built on Cloudflare's global network for minimal latency.</p>
         </div>
-        
+
         <div class="feature-card">
           <div class="feature-icon">🔒</div>
           <h3>Secure</h3>
           <p>Enterprise-grade encryption and security protocols.</p>
         </div>
-        
+
         <div class="feature-card">
           <div class="feature-icon">🌐</div>
           <h3>Global Network</h3>
           <p>Access from anywhere with 200+ data centers worldwide.</p>
         </div>
       </div>
-      
+
       <a href="https://developers.cloudflare.com/workers/" class="btn">View Documentation</a>
     </div>
-    
+
     <div class="card">
       <h2>Getting Started</h2>
       <p>For online documentation and support please refer to the official Cloudflare Workers Documentation.</p>
@@ -270,11 +272,10 @@ const indexPageText = `<!DOCTYPE html>
   </footer>
 
   <script>
-    // Theme toggle functionality
     const themeToggle = document.getElementById('themeToggle');
     const currentTheme = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
     document.documentElement.setAttribute('data-theme', currentTheme);
-    
+
     themeToggle.addEventListener('click', () => {
       const currentTheme = document.documentElement.getAttribute('data-theme');
       const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
@@ -283,7 +284,7 @@ const indexPageText = `<!DOCTYPE html>
     });
   </script>
 </body>
-</html>`
+</html>`;
 
 const errorPageText = `<!DOCTYPE html>
 <html lang="en">
@@ -416,7 +417,7 @@ const errorPageText = `<!DOCTYPE html>
       .error-card {
         padding: 2rem 1rem;
       }
-      
+
       h1 {
         font-size: 2rem;
       }
@@ -441,16 +442,15 @@ const errorPageText = `<!DOCTYPE html>
   </footer>
 
   <script>
-    // Theme toggle functionality based on system preference
     const prefersDarkScheme = window.matchMedia('(prefers-color-scheme: dark)');
     if (prefersDarkScheme.matches) {
       document.documentElement.setAttribute('data-theme', 'dark');
     }
   </script>
 </body>
-</html>`
+</html>`;
 
-  const subscriptionPageTextMaker = subscription => `<!DOCTYPE html>
+const subscriptionPageTextMaker = (subscription: { uuid: string; link: string }) => `<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -496,13 +496,13 @@ const errorPageText = `<!DOCTYPE html>
       transition: var(--transition);
       min-height: 100vh;
       padding: 1rem;
-      overflow-x: hidden; /* Prevent horizontal scrolling */
+      overflow-x: hidden;
     }
 
     .container {
       max-width: 1200px;
       margin: 0 auto;
-      overflow-x: hidden; /* Prevent horizontal scrolling */
+      overflow-x: hidden;
     }
 
     header {
@@ -546,37 +546,12 @@ const errorPageText = `<!DOCTYPE html>
       transform: rotate(15deg);
     }
 
-    .info-box {
-      background: var(--card-bg);
-      border-radius: var(--border-radius);
-      box-shadow: var(--box-shadow);
-      padding: 1.5rem;
-      margin-bottom: 1.5rem;
-    }
-
-    .info-box h2 {
-      color: var(--primary-color);
-      margin-bottom: 1rem;
-      font-size: 1.3rem;
-    }
-
-    .subscription-url-container {
-      background: var(--primary-color);
-      color: white;
-      border-radius: var(--border-radius);
-      padding: 1rem;
-      margin: 1rem 0;
-      word-break: break-all;
-      font-family: 'Courier New', monospace;
-      font-size: 0.9rem;
-    }
-
     .cards-container {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
       gap: 1.5rem;
       margin-bottom: 2rem;
-      overflow-x: hidden; /* Prevent horizontal scrolling */
+      overflow-x: hidden;
     }
 
     .card {
@@ -587,7 +562,7 @@ const errorPageText = `<!DOCTYPE html>
       transition: var(--transition);
       display: flex;
       flex-direction: column;
-      overflow-x: hidden; /* Prevent horizontal overflow */
+      overflow-x: hidden;
     }
 
     .card:hover {
@@ -621,61 +596,6 @@ const errorPageText = `<!DOCTYPE html>
       border-radius: 20px;
     }
 
-    .tabs {
-      display: flex;
-      gap: 0.5rem;
-      margin: 1rem 0;
-      overflow-x: auto;
-      padding-bottom: 0.5rem;
-      flex-wrap: wrap;
-    }
-
-    .tab {
-      padding: 0.5rem 1rem;
-      background: rgba(0, 0, 0, 0.05);
-      border-radius: 20px;
-      cursor: pointer;
-      white-space: nowrap;
-      font-size: 0.9rem;
-      flex: 1;
-      text-align: center;
-      min-width: 70px;
-    }
-
-    [data-theme="dark"] .tab {
-      background: rgba(255, 255, 255, 0.1);
-    }
-
-    .tab.active {
-      background: var(--primary-color);
-      color: white;
-    }
-
-    .tab-content {
-      display: none;
-    }
-
-    .tab-content.active {
-      display: block;
-    }
-
-    .qr-container {
-      display: flex;
-      justify-content: center;
-      margin: 1rem 0;
-    }
-
-    .qr-code {
-      width: 180px;
-      height: 180px;
-      background: white;
-      padding: 8px;
-      border-radius: var(--border-radius);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
     .config-container {
       background: rgba(0, 0, 0, 0.03);
       border-radius: var(--border-radius);
@@ -690,31 +610,19 @@ const errorPageText = `<!DOCTYPE html>
       word-break: break-all;
       white-space: pre-wrap;
     }
-    
+
     .config-container div {
       white-space: pre-wrap;
       word-break: break-all;
       margin: 0;
       padding: 0;
     }
-    
+
     .config-hint {
       text-align: center;
       margin-top: 0.5rem;
       font-size: 0.8rem;
       color: #666;
-    }
-    
-    .config-container div {
-      white-space: pre-wrap;
-      word-break: break-all;
-    }
-    
-    .config-container pre {
-      white-space: pre-wrap;
-      word-break: break-all;
-      margin: 0;
-      padding: 0;
     }
 
     [data-theme="dark"] .config-container {
@@ -758,14 +666,6 @@ const errorPageText = `<!DOCTYPE html>
       background: #219653;
     }
 
-    .btn-sub {
-      background: var(--warning-color);
-    }
-
-    .btn-sub:hover {
-      background: #d48806;
-    }
-
     .notification {
       position: fixed;
       top: 20px;
@@ -801,27 +701,21 @@ const errorPageText = `<!DOCTYPE html>
       body {
         padding: 0.5rem;
       }
-      
+
       .cards-container {
         grid-template-columns: 1fr;
       }
-      
+
       h1 {
         font-size: 1.5rem;
       }
-      
+
       .subtitle {
         font-size: 0.9rem;
       }
-      
+
       .actions {
         flex-direction: column;
-      }
-      
-      .tab {
-        min-width: 60px;
-        padding: 0.4rem 0.6rem;
-        font-size: 0.8rem;
       }
     }
 
@@ -829,59 +723,37 @@ const errorPageText = `<!DOCTYPE html>
       .card {
         padding: 1rem;
       }
-      
+
       .card-header {
         flex-direction: column;
         align-items: flex-start;
         gap: 0.5rem;
       }
-      
-      .qr-code {
-        width: 150px;
-        height: 150px;
-      }
-      
+
       .config-container {
         font-size: 0.7rem;
         max-width: 100%;
         overflow-x: auto;
         word-break: break-all;
         white-space: pre-wrap;
-        max-height: 150px; /* Reduce height on mobile */
+        max-height: 150px;
       }
-      
+
       .config-container div {
         white-space: pre-wrap;
         word-break: break-all;
       }
-      
-      .config-container pre {
-        white-space: pre-wrap;
-        word-break: break-all;
-      }
-      
+
       .btn {
         font-size: 0.8rem;
         padding: 0.6rem 0.8rem;
       }
-      
-      .tab {
-        min-width: 50px;
-        padding: 0.3rem 0.5rem;
-        font-size: 0.75rem;
-      }
-      
-      /* Fix for mobile VLESS tab overflow */
-      .tab-content {
-        overflow-x: auto;
-      }
-      
-      /* Additional mobile improvements */
+
       body {
         padding: 0.5rem;
         overflow-x: hidden;
       }
-      
+
       .container {
         padding: 0;
       }
@@ -890,76 +762,66 @@ const errorPageText = `<!DOCTYPE html>
 </head>
 <body>
   <button class="theme-toggle" id="themeToggle">🌓</button>
-  
+
   <div class="container">
     <header>
       <h1>FoxCloud Subscription</h1>
       <p class="subtitle">Your secure proxy configuration is ready. Copy the configuration to import on your client.</p>
     </header>
 
-    <!-- Removed the subscription URL card as requested -->
-
     <div class="cards-container">
-      ${subscription ? `
-        <div class="card" data-uuid="${subscription.uuid}">
-          <div class="card-header">
-            <h2 class="card-title">🦊 VLESS Configuration</h2>
-            <span class="card-id">${subscription.uuid.substring(0, 8)}...</span>
-          </div>
-          
-          <div class="config-container">
-            <div style="white-space: pre-wrap; word-break: break-all;">${escapeHtml(subscription.link)}</div>
-          </div>
-          <div class="config-hint" style="text-align: center; margin-top: 0.5rem; font-size: 0.8rem; color: #666;">
-            <small>💡 On mobile devices, scroll horizontally to view the full configuration</small>
-          </div>
-          <div class="actions">
-            <button class="btn btn-copy" data-config="${escapeHtml(subscription.link)}">
-              📋 Copy VLESS
-            </button>
-          </div>
+      <div class="card" data-uuid="${subscription.uuid}">
+        <div class="card-header">
+          <h2 class="card-title">🦊 VLESS Configuration</h2>
+          <span class="card-id">${subscription.uuid.substring(0, 8)}...</span>
         </div>
-      ` : ''}
+
+        <div class="config-container">
+          <div style="white-space: pre-wrap; word-break: break-all;">${escapeHtml(subscription.link)}</div>
+        </div>
+        <div class="config-hint" style="text-align: center; margin-top: 0.5rem; font-size: 0.8rem; color: #666;">
+          <small>💡 On mobile devices, scroll horizontally to view the full configuration</small>
+        </div>
+        <div class="actions">
+          <button class="btn btn-copy" data-config="${escapeHtml(subscription.link)}">
+            📋 Copy VLESS
+          </button>
+        </div>
+      </div>
     </div>
-    
+
     <footer>
       <p>FoxCloud - Secure, Fast, Global Proxy Service</p>
       <p>Running on Cloudflare Workers</p>
     </footer>
   </div>
-  
+
   <div class="notification" id="notification">Configuration copied to clipboard!</div>
 
   <script>
-    // Theme toggle functionality
     const themeToggle = document.getElementById('themeToggle');
     const currentTheme = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
     document.documentElement.setAttribute('data-theme', currentTheme);
-    
+
     themeToggle.addEventListener('click', () => {
       const currentTheme = document.documentElement.getAttribute('data-theme');
       const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
       document.documentElement.setAttribute('data-theme', newTheme);
       localStorage.setItem('theme', newTheme);
     });
-    
-    // Tab switching functionality
-    // Removed tab functionality since we're only showing VLESS config now
-    
-    // Copy to clipboard functionality
+
     document.querySelectorAll('.btn-copy').forEach(button => {
       button.addEventListener('click', async (e) => {
         e.preventDefault();
         e.stopPropagation();
-        
-        let config = button.getAttribute('data-config');
-        
+
+        const config = button.getAttribute('data-config');
+
         if (config) {
           try {
             await navigator.clipboard.writeText(config);
             showNotification('VLESS configuration copied to clipboard!');
-          } catch (err) {
-            // Fallback for older browsers
+          } catch {
             try {
               const textArea = document.createElement('textarea');
               textArea.value = config;
@@ -982,8 +844,7 @@ const errorPageText = `<!DOCTYPE html>
         }
       });
     });
-    
-    // Show notification
+
     function showNotification(message, isError = false) {
       const notification = document.getElementById('notification');
       notification.textContent = message;
@@ -996,75 +857,47 @@ const errorPageText = `<!DOCTYPE html>
         notification.classList.remove('show');
       }, 3000);
     }
-    
-    // QR Code generation using a real QR code library
-    // Removed QR code generation since we're not showing QR codes anymore
   </script>
-  <!-- Removed QR Code library script since we're not using it anymore -->
 </body>
-</html>`
+</html>`;
 
-// Properly escape strings for HTML/JavaScript
 const escapeHtml = (str: string) => {
-return str.replace(/&/g, '&amp;')
-            .replace(/</g, '&lt;')
-            .replace(/>/g, '&gt;')
-            .replace(/"/g, '&quot;')
-            .replace(/'/g, '&#039;');
+  return str
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
 };
 
 export async function indexPage(): Promise<Response> {
   return new Response(indexPageText, {
     status: 200,
     headers: {
-      'Content-Type': 'text/html; charset=utf-8',
+      "Content-Type": "text/html; charset=utf-8",
     },
-  })
+  });
 }
 
 export async function errorPage(): Promise<Response> {
   return new Response(errorPageText, {
     status: 500,
     headers: {
-      'Content-Type': 'text/html; charset=utf-8',
+      "Content-Type": "text/html; charset=utf-8",
     },
-  })
+  });
 }
 
-// Subscription page with enhanced UI
-export async function subscriptionPage(env: any, request: Request): Promise<Response> {
-  const { splitAndFilter } = await import('../utils/array.ts')
-  const { generateSubscription, generateVlessConfig } = await import('../services/subscription.ts')
-  
-  const uuids = splitAndFilter(env.UUID || '', ',')
-  const url = new URL(request.url)
-  
-  // Generate subscription links for each UUID
-  const subscriptions = uuids.map((uuid: string) => ({
+export async function subscriptionPage(uuid: string, url: URL): Promise<Response> {
+  const subscriptionPageText = subscriptionPageTextMaker({
     uuid,
     link: generateSubscription(uuid, url),
-    vlessJson: JSON.stringify(generateVlessConfig(uuid, url), null, 2)
-  }))
+  });
 
-  let targetSubscription = null;
-  for (const sub of subscriptions) {
-    if (url.pathname.includes(sub.uuid)) {
-      targetSubscription = sub;
-      break;
-    }
-  }
-
-  if (targetSubscription) {
-    const subscriptionPageText = subscriptionPageTextMaker(targetSubscription)
-
-    return new Response(subscriptionPageText, {
-      status: 200,
-      headers: {
-        'Content-Type': 'text/html; charset=utf-8',
-      },
-    })
-  } else {
-      return errorPage()
-  }
-
+  return new Response(subscriptionPageText, {
+    status: 200,
+    headers: {
+      "Content-Type": "text/html; charset=utf-8",
+    },
+  });
 }

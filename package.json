@@ -20,19 +20,21 @@
   },
   "scripts": {
     "build": "rolldown -c",
+    "check": "tsc --noEmit && eslint src",
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",
     "generate-uuid": "node scripts/generate-uuid.js",
-    "test": "node src/test/architecture.test.js"
+    "test": "node src/test/architecture.test.ts"
   },
   "devDependencies": {
+    "@cloudflare/workerd-linux-64": "^1.20260316.1",
+    "@cloudflare/workers-types": "^4.20251011.0",
     "@eslint/js": "^9.37.0",
     "eslint": "^9.37.0",
     "rolldown": "^1.0.0-beta.43",
-    "@cloudflare/workers-types": "^4.20251011.0",
+    "typescript": "^5.8.3",
     "typescript-eslint": "^8.46.1",
     "unplugin-swc": "^1.5.7",
-    "wrangler": "^4.43.0",
-    "typescript": "^5.8.3"
+    "wrangler": "^4.176.0"
   }
 }

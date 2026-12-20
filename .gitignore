@@ -5,3 +5,7 @@ dist
 _.log
 .idea
 .wrangler
+.secrets
+.vars
+wrangler.toml
+.direnv
